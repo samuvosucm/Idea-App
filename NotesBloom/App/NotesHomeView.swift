@@ -22,5 +22,5 @@ struct NotesHomeView: View {
 
 #Preview("Tasks and habits") {
     NotesHomeView()
-        .modelContainer(for: [Note.self, PersonReminder.self], inMemory: true)
+        .modelContainer(for: [Note.self, Person.self], inMemory: true)
 }

@@ -8,7 +8,7 @@ This repository contains an iPhone task app for capturing tasks, assigning them 
 
 - Native iOS app built with Swift and SwiftUI.
 - Minimum deployment target: iOS 17.
-- SwiftData stores tasks and people reminders locally on the device.
+- SwiftData stores tasks and person folders locally on the device.
 - UserNotifications schedules local reminders; reminders should work without a server or internet connection and require notification permission.
 - No backend or account system is currently part of the app.
 
@@ -26,7 +26,7 @@ This repository contains an iPhone task app for capturing tasks, assigning them 
 - `App/NotesBloomApp.swift` configures SwiftData; `App/NotesHomeView.swift` provides the Habits, Tasks, People, and blank More tabs.
 - `Features/Tasks/Note.swift` defines persisted tasks; `NoteEditorView.swift` creates and edits one-time tasks and daily habits.
 - `Features/Habits/HabitsView.swift` lists daily recurring tasks; `Features/Tasks/TasksView.swift` lists one-time tasks for today; `Features/More/MoreView.swift` is the blank fourth tab.
-- `Features/People/` contains the people reminder model, list, row, and editor.
+- `Features/People/` contains person folders. Each person has an ID, name, birthday, and Friend/Family tag; the folder screen is intended to expand with more person-related information later.
 - `Shared/TaskListView.swift` contains shared list layout and add-task presentation; `Shared/TaskRow.swift` contains the reusable task row; `Shared/AppTheme.swift` defines shared colors.
 
 ## Change guidance

@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct PeopleView: View {
-    @Query(sort: \PersonReminder.personName, order: .forward) private var reminders: [PersonReminder]
+    @Query(sort: \Person.name, order: .forward) private var people: [Person]
     @State private var showingEditor = false
 
     var body: some View {
@@ -16,16 +16,16 @@ struct PeopleView: View {
                         .foregroundStyle(AppTheme.ink.opacity(0.55))
                         .padding(.top, 8)
 
-                    if reminders.isEmpty {
+                    if people.isEmpty {
                         Spacer()
                         VStack(spacing: 12) {
-                            Image(systemName: "gift")
+                            Image(systemName: "person.2")
                                 .font(.system(size: 30))
                                 .foregroundStyle(AppTheme.ink.opacity(0.35))
-                            Text("Keep thoughtful details here.")
+                            Text("Keep people close.")
                                 .font(.system(.body, design: .serif))
                                 .foregroundStyle(AppTheme.ink.opacity(0.65))
-                            Text("Remember birthdays, gift ideas, and little things about people.")
+                            Text("Create a folder for someone to remember the details that matter.")
                                 .font(.subheadline)
                                 .foregroundStyle(AppTheme.ink.opacity(0.45))
                                 .multilineTextAlignment(.center)
@@ -34,16 +34,28 @@ struct PeopleView: View {
                         Spacer()
                     } else {
                         ScrollView {
-                            LazyVStack(spacing: 0) {
-                                ForEach(reminders) { reminder in
-                                    PeopleReminderRow(reminder: reminder)
+                            LazyVStack(alignment: .leading, spacing: 18) {
+                                ForEach(PersonTag.allCases) { tag in
+                                    let peopleForTag = people.filter { ($0.tag ?? PersonTag.friend.rawValue) == tag.rawValue }
+                                    if !peopleForTag.isEmpty {
+                                        VStack(alignment: .leading, spacing: 0) {
+                                            Text(tag.rawValue.uppercased())
+                                                .font(.caption.weight(.semibold))
+                                                .tracking(1.2)
+                                                .foregroundStyle(AppTheme.ink.opacity(0.48))
+                                                .padding(.bottom, 4)
+                                            ForEach(peopleForTag) { person in
+                                                PersonRow(person: person)
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
                     }
 
                     Button { showingEditor = true } label: {
-                        Label("Add a reminder", systemImage: "plus")
+                        Label("Add a person", systemImage: "plus")
                             .font(.system(.headline, design: .rounded))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
@@ -57,7 +69,7 @@ struct PeopleView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showingEditor) {
-                PersonReminderEditorView()
+                PersonEditorView()
             }
         }
     }
