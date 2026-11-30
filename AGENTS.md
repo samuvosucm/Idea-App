@@ -15,19 +15,19 @@ This repository contains an iPhone task app for capturing tasks, assigning them 
 ## Project layout
 
 - `NotesBloom.xcodeproj/` is the Xcode project. Open it in Xcode to build and run the app.
-- `NotesBloom/` contains the Swift app source files.
+- `NotesBloom/App/` contains the app entry point and tab navigation.
+- `NotesBloom/Features/People/`, `Features/Tasks/`, `Features/Habits/`, and `Features/More/` contain code for their respective tabs.
+- `NotesBloom/Shared/` contains shared UI such as task rows, list layout, and theme colors.
 - `README.md` contains concise setup and usage notes.
-- Keep app source files in `NotesBloom/`; keep project-level documentation at the repository root.
+- Keep app source files in their feature or shared folders; keep project-level documentation at the repository root.
 
 ## Existing code
 
-- `NotesBloomApp.swift` is the app entry point and configures the SwiftData model container.
-- `Note.swift` defines the persisted task model, including its scheduled day, reminder, completion, and daily recurrence fields (the type name can be renamed in a coordinated refactor).
-- `NotesHomeView.swift` provides the Habits, Tasks, People, and blank More tabs.
-- `HabitsView.swift` lists daily recurring tasks; `TasksView.swift` lists one-time tasks for today; `MoreView.swift` is the blank fourth tab.
-- `PeopleView.swift`, `PeopleReminder.swift`, `PeopleReminderRow.swift`, and `PersonReminderEditorView.swift` implement locally stored people details and optional dated or yearly reminders.
-- `TaskListView.swift` contains shared list layout and add-task presentation; `TaskRow.swift` contains the reusable task row.
-- `NoteEditorView.swift` creates and edits tasks and schedules reminders.
+- `App/NotesBloomApp.swift` configures SwiftData; `App/NotesHomeView.swift` provides the Habits, Tasks, People, and blank More tabs.
+- `Features/Tasks/Note.swift` defines persisted tasks; `NoteEditorView.swift` creates and edits one-time tasks and daily habits.
+- `Features/Habits/HabitsView.swift` lists daily recurring tasks; `Features/Tasks/TasksView.swift` lists one-time tasks for today; `Features/More/MoreView.swift` is the blank fourth tab.
+- `Features/People/` contains the people reminder model, list, row, and editor.
+- `Shared/TaskListView.swift` contains shared list layout and add-task presentation; `Shared/TaskRow.swift` contains the reusable task row; `Shared/AppTheme.swift` defines shared colors.
 
 ## Change guidance
 
