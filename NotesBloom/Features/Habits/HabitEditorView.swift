@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 import UserNotifications
 
-struct NoteEditorView: View {
+struct HabitEditorView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @State private var title: String
@@ -10,15 +10,9 @@ struct NoteEditorView: View {
     @State private var hasReminder: Bool
     @State private var reminderAt: Date
     private let note: Note?
-    private let startsAsDailyHabit: Bool
 
-    private var repeatsDaily: Bool {
-        note?.repeatsDaily ?? startsAsDailyHabit
-    }
-
-    init(note: Note? = nil, startsAsDailyHabit: Bool = false) {
+    init(note: Note? = nil) {
         self.note = note
-        self.startsAsDailyHabit = startsAsDailyHabit
         _title = State(initialValue: note?.title ?? "")
         _bodyText = State(initialValue: note?.body ?? "")
         _hasReminder = State(initialValue: note?.reminderAt != nil)
@@ -29,7 +23,7 @@ struct NoteEditorView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("What needs to get done?", text: $title).font(.system(.title3, design: .rounded))
+                    TextField("Habit name", text: $title).font(.system(.title3, design: .rounded))
                     TextEditor(text: $bodyText).frame(minHeight: 220).overlay(alignment: .topLeading) {
                         if bodyText.isEmpty { Text("Add details (optional)").foregroundStyle(.secondary).padding(.top, 8).padding(.leading, 5).allowsHitTesting(false) }
                     }
@@ -37,20 +31,15 @@ struct NoteEditorView: View {
                 Section {
                     Toggle("Remind me", isOn: $hasReminder)
                     if hasReminder {
-                        if repeatsDaily {
-                            DatePicker("Time", selection: $reminderAt, displayedComponents: [.hourAndMinute])
-                        } else {
-                            DatePicker("When", selection: $reminderAt, in: Date.now..., displayedComponents: [.date, .hourAndMinute])
-                        }
+                        DatePicker("Time", selection: $reminderAt, displayedComponents: [.hourAndMinute])
                     }
                 } footer: {
-                    Text(repeatsDaily && hasReminder ? "This task and its reminder repeat every day on this iPhone." : "Reminders are delivered on this iPhone.")
+                    Text(hasReminder ? "This habit and its reminder repeat every day on this iPhone." : "Reminders are delivered on this iPhone.")
                 }
             }
-            .navigationTitle(note == nil ? "New task" : "Edit task")
+            .navigationTitle(note == nil ? "New habit" : "Edit habit")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) { Button("Save") { save() }.fontWeight(.semibold) }
             }
         }
@@ -67,10 +56,9 @@ struct NoteEditorView: View {
         }
         savedNote.title = title.trimmingCharacters(in: .whitespacesAndNewlines)
         savedNote.body = bodyText
-        savedNote.taskDate = repeatsDaily ? nil : Calendar.current.startOfDay(for: .now)
+        savedNote.taskDate = nil
         savedNote.reminderAt = hasReminder ? reminderAt : nil
-        savedNote.repeatsDaily = repeatsDaily
-        if !repeatsDaily { savedNote.lastCompletedAt = nil }
+        savedNote.repeatsDaily = true
         if hasReminder { scheduleReminder(for: savedNote) }
         dismiss()
     }
@@ -80,17 +68,17 @@ struct NoteEditorView: View {
         center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, _ in
             guard granted else { return }
             let content = UNMutableNotificationContent()
-            content.title = note.title.isEmpty ? "A task reminder" : note.title
-            content.body = note.body.isEmpty ? "You saved a task reminder." : note.body
+            content.title = note.title.isEmpty ? "A habit reminder" : note.title
+            content.body = note.body.isEmpty ? "You saved a habit reminder." : note.body
             content.sound = .default
-            let components = Calendar.current.dateComponents(repeatsDaily ? [.hour, .minute] : [.year, .month, .day, .hour, .minute], from: reminderAt)
-            let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: repeatsDaily)
+            let components = Calendar.current.dateComponents([.hour, .minute], from: reminderAt)
+            let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
             let request = UNNotificationRequest(identifier: note.id.uuidString, content: content, trigger: trigger)
             center.add(request)
         }
     }
 }
 
-#Preview("Task editor") {
-    NoteEditorView()
+#Preview("Habit editor") {
+    HabitEditorView()
 }

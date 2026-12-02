@@ -9,37 +9,23 @@
 		A10000000000000000000001 /* NotesBloomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* NotesBloomApp.swift */; };
 		A10000000000000000000002 /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* Note.swift */; };
 		A10000000000000000000003 /* NotesHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* NotesHomeView.swift */; };
-		A10000000000000000000004 /* NoteEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* NoteEditorView.swift */; };
+		A10000000000000000000004 /* HabitEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* HabitEditorView.swift */; };
 		A10000000000000000000006 /* HabitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* HabitsView.swift */; };
-		A10000000000000000000007 /* TasksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000008 /* TasksView.swift */; };
-		A10000000000000000000008 /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000009 /* MoreView.swift */; };
-		A10000000000000000000009 /* TaskListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000010 /* TaskListView.swift */; };
-		A10000000000000000000010 /* TaskRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000011 /* TaskRow.swift */; };
-		A10000000000000000000011 /* PeopleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000012 /* PeopleView.swift */; };
-		A10000000000000000000012 /* Person.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000013 /* Person.swift */; };
-		A10000000000000000000013 /* PersonEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000014 /* PersonEditorView.swift */; };
-		A10000000000000000000014 /* PersonRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000015 /* PersonRow.swift */; };
+		A10000000000000000000009 /* HabitListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000010 /* HabitListView.swift */; };
+		A10000000000000000000010 /* HabitRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000011 /* HabitRow.swift */; };
 		A10000000000000000000015 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000016 /* AppTheme.swift */; };
-		A10000000000000000000016 /* PersonFolderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000017 /* PersonFolderView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		B10000000000000000000001 /* NotesBloomApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesBloomApp.swift; sourceTree = "<group>"; };
 		B10000000000000000000002 /* Note.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Note.swift; sourceTree = "<group>"; };
 		B10000000000000000000003 /* NotesHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesHomeView.swift; sourceTree = "<group>"; };
-		B10000000000000000000004 /* NoteEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteEditorView.swift; sourceTree = "<group>"; };
+		B10000000000000000000004 /* HabitEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitEditorView.swift; sourceTree = "<group>"; };
 		B10000000000000000000005 /* NotesBloom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NotesBloom.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B10000000000000000000007 /* HabitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsView.swift; sourceTree = "<group>"; };
-		B10000000000000000000008 /* TasksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasksView.swift; sourceTree = "<group>"; };
-		B10000000000000000000009 /* MoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreView.swift; sourceTree = "<group>"; };
-		B10000000000000000000010 /* TaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListView.swift; sourceTree = "<group>"; };
-		B10000000000000000000011 /* TaskRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRow.swift; sourceTree = "<group>"; };
-		B10000000000000000000012 /* PeopleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeopleView.swift; sourceTree = "<group>"; };
-		B10000000000000000000013 /* Person.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Person.swift; sourceTree = "<group>"; };
-		B10000000000000000000014 /* PersonEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonEditorView.swift; sourceTree = "<group>"; };
-		B10000000000000000000015 /* PersonRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonRow.swift; sourceTree = "<group>"; };
+		B10000000000000000000010 /* HabitListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitListView.swift; sourceTree = "<group>"; };
+		B10000000000000000000011 /* HabitRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitRow.swift; sourceTree = "<group>"; };
 		B10000000000000000000016 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
-		B10000000000000000000017 /* PersonFolderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonFolderView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -50,12 +36,9 @@
 		D10000000000000000000001 = {isa = PBXGroup; children = (D10000000000000000000002 /* Sources */, D10000000000000000000003 /* Products */, ); sourceTree = "<group>"; };
 		D10000000000000000000002 /* Sources */ = {isa = PBXGroup; children = (D10000000000000000000004 /* App */, D10000000000000000000005 /* Features */, D10000000000000000000006 /* Shared */, ); path = NotesBloom; sourceTree = "<group>"; };
 		D10000000000000000000004 /* App */ = {isa = PBXGroup; children = (B10000000000000000000001, B10000000000000000000003, ); path = App; sourceTree = "<group>"; };
-		D10000000000000000000005 /* Features */ = {isa = PBXGroup; children = (D10000000000000000000007 /* People */, D10000000000000000000008 /* Tasks */, D10000000000000000000009 /* Habits */, D10000000000000000000010 /* More */, ); path = Features; sourceTree = "<group>"; };
-		D10000000000000000000006 /* Shared */ = {isa = PBXGroup; children = (B10000000000000000000010, B10000000000000000000011, B10000000000000000000016, ); path = Shared; sourceTree = "<group>"; };
-		D10000000000000000000007 /* People */ = {isa = PBXGroup; children = (B10000000000000000000012, B10000000000000000000013, B10000000000000000000014, B10000000000000000000015, B10000000000000000000017, ); path = People; sourceTree = "<group>"; };
-		D10000000000000000000008 /* Tasks */ = {isa = PBXGroup; children = (B10000000000000000000002, B10000000000000000000004, B10000000000000000000008, ); path = Tasks; sourceTree = "<group>"; };
-		D10000000000000000000009 /* Habits */ = {isa = PBXGroup; children = (B10000000000000000000007, ); path = Habits; sourceTree = "<group>"; };
-		D10000000000000000000010 /* More */ = {isa = PBXGroup; children = (B10000000000000000000009, ); path = More; sourceTree = "<group>"; };
+		D10000000000000000000005 /* Features */ = {isa = PBXGroup; children = (D10000000000000000000009 /* Habits */, ); path = Features; sourceTree = "<group>"; };
+		D10000000000000000000006 /* Shared */ = {isa = PBXGroup; children = (B10000000000000000000016, ); path = Shared; sourceTree = "<group>"; };
+		D10000000000000000000009 /* Habits */ = {isa = PBXGroup; children = (B10000000000000000000007, B10000000000000000000002, B10000000000000000000004, B10000000000000000000010, B10000000000000000000011, ); path = Habits; sourceTree = "<group>"; };
 		D10000000000000000000003 /* Products */ = {isa = PBXGroup; children = (B10000000000000000000005, ); name = Products; sourceTree = "<group>"; };
 /* End PBXGroup section */
 
@@ -72,7 +55,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		C10000000000000000000002 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001, A10000000000000000000002, A10000000000000000000003, A10000000000000000000004, A10000000000000000000006, A10000000000000000000007, A10000000000000000000008, A10000000000000000000009, A10000000000000000000010, A10000000000000000000011, A10000000000000000000012, A10000000000000000000013, A10000000000000000000014, A10000000000000000000015, A10000000000000000000016, ); runOnlyForDeploymentPostprocessing = 0; };
+		C10000000000000000000002 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001, A10000000000000000000002, A10000000000000000000003, A10000000000000000000004, A10000000000000000000006, A10000000000000000000009, A10000000000000000000010, A10000000000000000000015, ); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */

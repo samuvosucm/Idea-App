@@ -7,6 +7,6 @@ struct NotesBloomApp: App {
         WindowGroup {
             NotesHomeView()
         }
-        .modelContainer(for: [Note.self, Person.self])
+        .modelContainer(for: [Note.self])
     }
 }

@@ -3,24 +3,11 @@ import SwiftData
 
 struct NotesHomeView: View {
     var body: some View {
-        TabView {
-            HabitsView()
-                .tabItem { Label("Habits", systemImage: "repeat") }
-
-            TasksView()
-                .tabItem { Label("Tasks", systemImage: "checklist") }
-
-            PeopleView()
-                .tabItem { Label("People", systemImage: "person.2") }
-
-            MoreView()
-                .tabItem { Label("More", systemImage: "ellipsis") }
-        }
-        .tint(AppTheme.ink)
+        HabitsView()
     }
 }
 
-#Preview("Tasks and habits") {
+#Preview("Habits") {
     NotesHomeView()
-        .modelContainer(for: [Note.self, Person.self], inMemory: true)
+        .modelContainer(for: [Note.self], inMemory: true)
 }
