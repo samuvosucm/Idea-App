@@ -6,9 +6,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000000000000000000001 /* NotesBloomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* NotesBloomApp.swift */; };
-		A10000000000000000000002 /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* Note.swift */; };
-		A10000000000000000000003 /* NotesHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* NotesHomeView.swift */; };
+		A10000000000000000000001 /* HabitsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* HabitsApp.swift */; };
+		A10000000000000000000002 /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* Habit.swift */; };
+		A10000000000000000000003 /* HabitsHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* HabitsHomeView.swift */; };
 		A10000000000000000000004 /* HabitEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* HabitEditorView.swift */; };
 		A10000000000000000000006 /* HabitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* HabitsView.swift */; };
 		A10000000000000000000009 /* HabitListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000010 /* HabitListView.swift */; };
@@ -17,9 +17,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		B10000000000000000000001 /* NotesBloomApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesBloomApp.swift; sourceTree = "<group>"; };
-		B10000000000000000000002 /* Note.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Note.swift; sourceTree = "<group>"; };
-		B10000000000000000000003 /* NotesHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotesHomeView.swift; sourceTree = "<group>"; };
+		B10000000000000000000001 /* HabitsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsApp.swift; sourceTree = "<group>"; };
+		B10000000000000000000002 /* Habit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Habit.swift; sourceTree = "<group>"; };
+		B10000000000000000000003 /* HabitsHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsHomeView.swift; sourceTree = "<group>"; };
 		B10000000000000000000004 /* HabitEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitEditorView.swift; sourceTree = "<group>"; };
 		B10000000000000000000005 /* NotesBloom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NotesBloom.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B10000000000000000000007 /* HabitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsView.swift; sourceTree = "<group>"; };
@@ -61,8 +61,8 @@
 /* Begin XCBuildConfiguration section */
 		F10000000000000000000003 /* Debug project */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; }; name = Debug; };
 		F10000000000000000000004 /* Release project */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; }; name = Release; };
-		F10000000000000000000005 /* Debug target */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "Notes Bloom"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.samu.notesbloom; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1"; }; name = Debug; };
-		F10000000000000000000006 /* Release target */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "Notes Bloom"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.samu.notesbloom; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1"; }; name = Release; };
+		F10000000000000000000005 /* Debug target */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = Habits; INFOPLIST_KEY_UILaunchScreen_Generation = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.samu.notesbloom; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1"; }; name = Debug; };
+		F10000000000000000000006 /* Release target */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = Habits; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.samu.notesbloom; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1"; }; name = Release; };
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */

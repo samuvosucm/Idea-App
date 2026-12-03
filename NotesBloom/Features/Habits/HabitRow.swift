@@ -1,59 +1,101 @@
 import SwiftUI
+import SwiftData
 
 struct HabitRow: View {
-    let note: Note
+    @Environment(\.modelContext) private var context
+    let habit: any Habit
     let ink: Color
-    let completionDate: Date
-    let onToggleCompletion: () -> Void
+    let dates: [Date]
+    let logs: [HabitLog]
+    let showsDivider: Bool
+    @State private var selectedDate: Date?
+    @State private var minutesAmount = ""
+    @State private var showingMinutesPrompt = false
 
     var body: some View {
-        HStack(spacing: 14) {
-            Button(action: onToggleCompletion) {
-                HStack(spacing: 12) {
-                    Image(systemName: isComplete ? "checkmark.circle.fill" : "circle")
-                        .font(.system(size: 23, weight: .regular))
-                        .foregroundStyle(isComplete ? Color(red: 0.48, green: 0.61, blue: 0.47) : ink.opacity(0.35))
-                    VStack(alignment: .leading, spacing: 4) {
-                        HStack(spacing: 7) {
-                            Text(note.title.isEmpty ? "Untitled habit" : note.title)
-                                .font(.system(.headline, design: .rounded))
-                                .foregroundStyle(ink.opacity(isComplete ? 0.45 : 1))
-                                .strikethrough(isComplete)
-                            if note.repeatsDaily == true {
-                                Label("Every day", systemImage: "repeat")
-                                    .font(.caption).foregroundStyle(ink.opacity(0.48))
-                                    .fixedSize()
-                            }
-                        }
-                        if let reminder = note.reminderAt {
-                            Label(reminder.formatted(date: .abbreviated, time: .shortened), systemImage: "bell")
-                                .font(.caption).foregroundStyle(Color(red: 0.76, green: 0.48, blue: 0.36))
-                        }
-                    }
+        HStack(spacing: 6) {
+            NavigationLink {
+                HabitEditorView(habit: habit)
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: habit.iconName ?? "sparkles")
+                        .font(.system(size: 19, weight: .regular))
+                        .symbolRenderingMode(.monochrome)
+                        .foregroundStyle(ink.opacity(0.82))
+                        .frame(width: 30, height: 30, alignment: .center)
+                        .background(AppTheme.iconTile, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    Text(habit.title.isEmpty ? "Untitled habit" : habit.title)
+                        .font(.system(size: 14, weight: .semibold, design: .rounded))
+                        .foregroundStyle(ink.opacity(0.92))
+                        .lineLimit(1)
                     Spacer(minLength: 0)
                 }
-                .contentShape(Rectangle())
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(minHeight: 30, alignment: .center)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(isComplete ? "Mark habit incomplete" : "Mark habit complete")
 
-            NavigationLink {
-                HabitEditorView(note: note)
-            } label: {
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(ink.opacity(0.35))
-                    .frame(width: 36, height: 48)
-                    .contentShape(Rectangle())
+            ForEach(dates, id: \.self) { date in
+                let amount = habit.loggedAmount(on: date, logs: logs)
+                let complete = habit.isDayComplete(on: date, logs: logs)
+                Button {
+                    if habit.isMinutesBased {
+                        selectedDate = date
+                        minutesAmount = amount == 0 ? "" : String(amount)
+                        showingMinutesPrompt = true
+                    } else {
+                        toggleCount(on: date, amount: amount)
+                    }
+                } label: {
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(complete ? AppTheme.accent : AppTheme.cream.opacity(0.9))
+                        .frame(width: 28, height: 28)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                .stroke(complete ? AppTheme.accent : ink.opacity(0.13), lineWidth: 0.75)
+                        }
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("\(habit.title), \(date.formatted(date: .complete, time: .omitted)), \(complete ? "goal reached" : "not complete")")
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel("View habit details")
         }
-        .padding(.vertical, 14)
-        .overlay(alignment: .bottom) { Rectangle().fill(ink.opacity(0.08)).frame(height: 1) }
+        .padding(.vertical, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .overlay(alignment: .bottom) {
+            if showsDivider {
+                Rectangle().fill(ink.opacity(0.22)).frame(height: 0.75)
+            }
+        }
+        .alert("Log minutes", isPresented: $showingMinutesPrompt) {
+            TextField("Minutes", text: $minutesAmount)
+                .keyboardType(.numberPad)
+            Button("Cancel", role: .cancel) { }
+            Button("Save", action: saveMinutes)
+        } message: {
+            Text("Enter the total minutes for this day.")
+        }
     }
 
-    private var isComplete: Bool {
-        note.isCompleted(on: completionDate)
+    private func toggleCount(on date: Date, amount: Int) {
+        if amount > 0 {
+            deleteLogs(on: date)
+        } else {
+            context.insert(HabitLog(habitID: habit.id, date: date, amount: 1))
+        }
+    }
+
+    private func saveMinutes() {
+        guard let date = selectedDate else { return }
+        let value = max(0, Int(minutesAmount) ?? 0)
+        deleteLogs(on: date)
+        if value > 0 {
+            context.insert(HabitLog(habitID: habit.id, date: date, amount: value))
+        }
+    }
+
+    private func deleteLogs(on date: Date) {
+        for log in logs where log.habitID == habit.id && Calendar.current.isDate(log.date, inSameDayAs: date) {
+            context.delete(log)
+        }
     }
 }
